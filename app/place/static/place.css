@@ -45,3 +45,55 @@
 .placesEmpty {
     text-align: center;
 }
+/* Style the Places action links as buttons. */
+.placesContent .placeButton {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 2px solid saddlebrown;
+    border-radius: 6px;
+    background-color: #fffaf3;
+    color: saddlebrown;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.2;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.placesContent .placeButton:hover {
+    background-color: #f0dcc4;
+}
+
+.placesContent .placeButton:focus-visible {
+    outline: 3px solid saddlebrown;
+    outline-offset: 3px;
+}
+
+/* Give the main Add action a filled background. */
+.placesContent .placeButtonAdd {
+    background-color: saddlebrown;
+    color: white;
+}
+
+.placesContent .placeButtonAdd:hover {
+    background-color: #69350f;
+}
+
+/* Distinguish deletion from editing. */
+.placesContent .placeButtonDelete {
+    border-color: #9b3030;
+    color: #9b3030;
+}
+
+.placesContent .placeButtonDelete:hover {
+    background-color: #fbe8e4;
+}
+
+/* Keep row buttons evenly spaced and allow wrapping. */
+.placeActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
