@@ -2,19 +2,23 @@
 
 {% block css %}
     {{ super() }}
-    <link rel="stylesheet" type="text/css" href="{{ url_for('goals.static', filename='goals.css') }}">
+    <link
+        rel="stylesheet"
+        href="{{ url_for('goals.static', filename='goals.css') }}"
+    >
 {% endblock %}
 
-
-{% block pageTitle %}My Goals {% endblock %}
+{% block pageTitle %}My Goals{% endblock %}
 
 {% block content %}
-   {#filtering goals#}
+    <!-- Filter, sort, and limit goals using one form. -->
     <div class="goalsFilter">
+        <form action="{{ url_for('goals.goals') }}" method="GET">
 
-            <form action="{{ url_for('goals.goals') }}" method="GET">
-
-                <label class="filterLabel"  for="min_amount">Minimum Amount:</label>
+            <p>
+                <label class="filterLabel" for="min_amount">
+                    Minimum Amount:
+                </label>
                 <input
                     type="number"
                     id="min_amount"
@@ -24,8 +28,12 @@
                     placeholder="Minimum amount"
                     value="{{ request.args.get('min_amount', '') }}"
                 >
+            </p>
 
-                <label class="filterLabel" for="max_amount">Maximum Amount:</label>
+            <p>
+                <label class="filterLabel" for="max_amount">
+                    Maximum Amount:
+                </label>
                 <input
                     type="number"
                     id="max_amount"
@@ -35,34 +43,83 @@
                     placeholder="Maximum amount"
                     value="{{ request.args.get('max_amount', '') }}"
                 >
+            </p>
 
-                <div class="filterBtns">
-                    <button class="filterBtn" type="submit">Filter Goals</button>
+            <!-- Select which field to sort by. -->
+            <p>
+                <label class="filterLabel" for="field">Sort By:</label>
+                <select id="field" name="field">
+                    <option value=""
+                        {% if request.args.get('field', '') == '' %}selected{% endif %}>
+                        Default order
+                    </option>
+                    <option value="amount"
+                        {% if request.args.get('field') == 'amount' %}selected{% endif %}>
+                        Amount
+                    </option>
+                    <option value="type"
+                        {% if request.args.get('field') == 'type' %}selected{% endif %}>
+                        Goal type
+                    </option>
+                    <option value="timeframe"
+                        {% if request.args.get('field') == 'timeframe' %}selected{% endif %}>
+                        Timeframe label
+                    </option>
+                </select>
+            </p>
 
-                    <a href="{{ url_for('goals.goals') }}" class="filterBtn">Clear Filters</a>
-                </div>
+            <!-- Select the sorting direction. -->
+            <p>
+                <label class="filterLabel" for="direction">Order:</label>
+                <select id="direction" name="direction">
+                    <option value="asc"
+                        {% if request.args.get('direction', 'asc') == 'asc' %}selected{% endif %}>
+                        Ascending
+                    </option>
+                    <option value="desc"
+                        {% if request.args.get('direction') == 'desc' %}selected{% endif %}>
+                        Descending
+                    </option>
+                </select>
+            </p>
 
-            </form>
+            <!-- Leave blank to show all matching goals. -->
+            <p>
+                <label class="filterLabel" for="limit">
+                    Maximum Results:
+                </label>
+                <input
+                    type="number"
+                    id="limit"
+                    name="limit"
+                    min="1"
+                    step="1"
+                    placeholder="All"
+                    value="{{ request.args.get('limit', '') }}"
+                >
+            </p>
 
+            <div class="filterBtns">
+                <button class="filterBtn" type="submit">Apply</button>
+                <a href="{{ url_for('goals.goals') }}" class="filterBtn">
+                    Reset
+                </a>
+            </div>
+        </form>
     </div>
+
+    <!-- Display the matching goals. -->
     <div class="goalsContent">
-
-{# displaying goals   #}
-    {% for goal in goals %}
-
-        <div class="goalCard">
-        <div class="goalName">{{ goal.goal_type }}</div>
-        <div class="goalDetails">
-            <p>Amount: ${{ goal.goal_amount }}</p>
-            <p>Timeframe: {{ goal.goal_timeframe }}</p>
-
-        </div>
-
-
-        </div>
+        {% for goal in goals %}
+            <div class="goalCard">
+                <div class="goalName">{{ goal.goal_type }}</div>
+                <div class="goalDetails">
+                    <p>Amount: ${{ "%.2f"|format(goal.goal_amount) }}</p>
+                    <p>Timeframe: {{ goal.goal_timeframe }}</p>
+                </div>
+            </div>
         {% else %}
-            <p>You don't have any goals yet!</p>
-    {% endfor %}
-
+            <p>No goals match your selections. Try changing the filters or select Reset.</p>
+        {% endfor %}
     </div>
 {% endblock %}
