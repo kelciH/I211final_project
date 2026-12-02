@@ -8,7 +8,8 @@ from .goals_controller import GoalsController
 
 
 @bp.route("/")
-def goals()
+def goals():
+    # Send requests to the Goals controller. 
     return GoalsController.index()
 
 
