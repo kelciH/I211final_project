@@ -101,13 +101,16 @@
 
             <div class="filterBtns">
                 <button class="filterBtn" type="submit">Apply</button>
-                <a href="{{ url_for('goals.goals') }}" class="filterBtn">
-                    Reset
-                </a>
+                <a href="{{ url_for('goals.goals') }}" class="filterBtn">Reset</a>
             </div>
         </form>
     </div>
-
+{#    button for adding goals#}
+<div class="media-buttons" style="text-align: center">
+        <a href="{{ url_for('goals.create') }}">
+            <button class="filterBtn">Add goal</button>
+        </a>
+    </div>
     <!-- Display the matching goals. -->
     <div class="goalsContent">
         {% for goal in goals %}
@@ -117,9 +120,47 @@
                     <p>Amount: ${{ "%.2f"|format(goal.goal_amount) }}</p>
                     <p>Timeframe: {{ goal.goal_timeframe }}</p>
                 </div>
+                 <div class="media-buttons" style="text-align: center">
+
+{% if delete and selected_goal_id == goal.goal_id %}
+
+    <p>Are you sure you want to delete this goal?</p>
+
+    <form action="{{ url_for('goals.delete', goal_id=goal.goal_id) }}"
+          method="POST">
+
+        <button class="filterBtn" type="submit">Submit</button>
+
+        <a href="{{ url_for('goals.goals') }}">
+            <button class="filterBtn" type="button">Cancel</button>
+        </a>
+
+    </form>
+
+{% else %}
+
+    <a href="{{ url_for('goals.edit', goal_id=goal.goal_id) }}">
+        <button class="filterBtn" type="button">Edit</button>
+    </a>
+
+    <a href="{{ url_for('goals.goals', goal_id=goal.goal_id, delete=True) }}">
+        <button class="filterBtn" type="button">Delete</button>
+    </a>
+
+{% endif %}
+
+
+    </div>
             </div>
-        {% else %}
+
+    {% else %}
             <p>No goals match your selections. Try changing the filters or select Reset.</p>
         {% endfor %}
+
     </div>
+
+    <hr>
+{#    <div style="float: right">#}
+{#        <a href="{{ url_for('goals.goals') }}">Back to goal List</a>#}
+{#    </div>#}
 {% endblock %}

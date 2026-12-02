@@ -12,4 +12,19 @@ def goals():
     # Send requests to the Goals controller. 
     return GoalsController.index()
 
+# Create new goal
+@bp.route('/create', methods=['GET', 'POST'])
+def create():
+    return GoalsController.create()
+
+# Edit an existing goal
+@bp.route('/<int:goal_id>/edit', methods=['GET', 'POST'])
+def edit(goal_id):
+    return GoalsController.edit(goal_id)
+
+# Delete an existing goal
+@bp.route('/<int:goal_id>/delete', methods=['POST'])
+def delete(goal_id):
+    return GoalsController.delete(goal_id)
+
 

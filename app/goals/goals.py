@@ -13,8 +13,7 @@ class Goals(db.Model):
     goal_amount = db.Column(db.Float, nullable=False)
     goal_timeframe = db.Column(db.String(50), nullable=False)
 
-    def __init__(self, goal_id, goal_type, goal_amount, goal_timeframe):
-        self.goal_id = goal_id
+    def __init__(self, goal_type, goal_amount, goal_timeframe):
         self.goal_type = goal_type
         self.goal_amount = goal_amount
         self.goal_timeframe = goal_timeframe

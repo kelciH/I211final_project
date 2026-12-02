@@ -10,7 +10,7 @@
 
 .goalCard {
     width: 800px;
-    height: 90px;
+    min-height: 120px;
     border: solid 3px saddlebrown;
 
     padding: 10px;
@@ -55,7 +55,7 @@
 }
 
 .filterBtn {
-    height: 20px;
+    height: 30px;
     width: 100px;
     background-color: antiquewhite;
     border: solid 3px saddlebrown;
