@@ -2,13 +2,17 @@
 # Date: 11/11/26
 # File: __init__.py
 # Description: initializing the flask application
+from flask import Flask, render_template
 from extensions import db
 from database import init_db
-from flask import Flask
+
 
 
 def create_app():
     app = Flask(__name__)
+
+    # Development key for form protection and flash messages
+    app.secret_key = "personal-finance-tracker-development-key"
 
     # configure and initialize the SQLite database
     init_db(app)
@@ -26,10 +30,40 @@ def create_app():
     from .categories import bp as categories_bp
     app.register_blueprint(categories_bp)
 
-    # Handle database and page errors.
-    from .place.place_exceptions import PlaceException
+    # Use relative imports for all domain exceptions.
     from .goals.goals_exceptions import GoalException
     from .categories.category_exceptions import CategoryException
+    from .place.place_exceptions import (
+        PlaceException,
+        PlaceNotFoundException,
+        InvalidPlaceException,
+        PlaceInUseException
+    )
+
+    @app.errorhandler(PlaceNotFoundException)
+    def handle_place_not_found(error):
+        # Show a friendly response when a place does not exist.
+        return render_template(
+            "errors/place_error.html",
+            message=str(error)
+        ), 404
+
+    @app.errorhandler(InvalidPlaceException)
+    def handle_invalid_place(error):
+        # Explain why the submitted information is invalid.
+        return render_template(
+            "errors/place_error.html",
+            message=str(error)
+        ), 400
+
+    @app.errorhandler(PlaceInUseException)
+    def handle_place_in_use(error):
+        # Explain when related records prevent deletion.
+        return render_template(
+            "errors/place_error.html",
+            message=str(error)
+        ), 409
+
 
     @app.errorhandler(PlaceException)
     @app.errorhandler(GoalException)
