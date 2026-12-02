@@ -8,7 +8,7 @@ Kelci:
 
 Jacianna:
 Phase 4 Contributions:
-- Added create, edit, and delete features to the Places page using Flask-SQLAlchemy ORM methods in place_manager.py.
+- Added create, edit, and delete features to the Places page place_manager.py.
 - Created forms and templates for adding places, editing existing information, and confirming deletion.
 - Added form validation and checks that prevent deleting places connected to categories, transactions, or earning records.
 - Connected the features through the Places routes and controller while keeping the existing search working.
