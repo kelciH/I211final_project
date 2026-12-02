@@ -20,4 +20,9 @@ class PlaceForm(FlaskForm):
     )
 
     submit = SubmitField("Save Place")
+    
+class DeletePlaceForm(FlaskForm):
+    # Protect the form used to confirm deletion.
+    submit = SubmitField("Yes, Delete Place")
+
 
