@@ -8,8 +8,7 @@ from .goals_controller import GoalsController
 
 
 @bp.route("/")
-def goals():
-    # Keep this endpoint name so the existing navigation still works.
+def goals()
     return GoalsController.index()
 
 
