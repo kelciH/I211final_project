@@ -2,8 +2,10 @@
 
 {% block css %}
     {{ super() }}
-    <link rel="stylesheet"
-          href="{{ url_for('place.static', filename='places.css') }}">
+    <link
+        rel="stylesheet"
+        href="{{ url_for('place.static', filename='place.css', v='2') }}"
+    >
 {% endblock %}
 
 {% block pageTitle %}My Places{% endblock %}
