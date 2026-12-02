@@ -4,10 +4,12 @@
 # Description: Retrieve places from the database.
 
 from sqlalchemy import select, or_
+from sqlalchemy.orm import selectinload
 from sqlalchemy.exc import SQLAlchemyError
 from extensions import db
 from .place import Place
-from .place_exceptions import PlaceException, PlaceNotFoundException, InvalidPlaceException
+from .place_exceptions import PlaceException, PlaceNotFoundException, InvalidPlaceException, PlaceInUseException
+from .place_dependencies import PlaceEarningReference, PlaceTransactionReference
 
 
 class PlaceManager:
@@ -16,8 +18,8 @@ class PlaceManager:
     @staticmethod
     def get_places(keywords = ""):
         try:
-            # Create a query that selects all places
-            stmt = select(Place)
+            # Load related categories along with the matching places. #PHASE 3 CHANGE!
+            stmt = select(Place).options(selectinload(Place.categories))
 
             # split the search text into individual keywords
             search_terms = keywords.split()
@@ -118,6 +120,67 @@ class PlaceManager:
             raise PlaceException(
                 "We couldn't update the place. Please try again later."
             ) from error
+
+    @staticmethod
+    def delete_place(place_id):
+        # Delete only places that are not used by other records.
+        try:
+            place = PlaceManager.get_place(place_id)
+
+            # Check the existing ORM relationship to Categories.
+            if place.categories:
+                raise PlaceInUseException(
+                    "This place is connected to a category. "
+                    "Update or remove that connection before deleting it."
+                )
+
+            # Check whether an earning record uses this place.
+            earning_stmt = select(
+                PlaceEarningReference.earning_id
+            ).where(
+                PlaceEarningReference.place_id == place_id
+            ).limit(1)
+
+            earning_id = db.session.scalar(earning_stmt)
+
+            if earning_id is not None:
+                raise PlaceInUseException(
+                    "This place is used by an earning record "
+                    "and cannot be deleted."
+                )
+
+            # Transaction place IDs are stored as text in this database.
+            transaction_stmt = select(
+                PlaceTransactionReference.transaction_id
+            ).where(
+                PlaceTransactionReference.place_id == str(place_id)
+            ).limit(1)
+
+            transaction_id = db.session.scalar(transaction_stmt)
+
+            if transaction_id is not None:
+                raise PlaceInUseException(
+                    "This place is used by a transaction "
+                    "and cannot be deleted."
+                )
+
+            # Delete the unused place and save the change.
+            db.session.delete(place)
+            db.session.commit()
+
+            return True
+
+        except PlaceException:
+            db.session.rollback()
+            raise
+
+        except SQLAlchemyError as error:
+            db.session.rollback()
+            raise PlaceException(
+                "We couldn't delete this place. Please try again later."
+            ) from error
+
+
 
 
 

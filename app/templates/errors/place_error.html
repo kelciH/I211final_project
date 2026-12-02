@@ -1,0 +1,13 @@
+{% extends 'index.html' %}
+
+{% block pageTitle %}Unable to Complete Request{% endblock %}
+
+{% block content %}
+    <div style="max-width: 700px; padding: 25px; text-align: center;">
+        <p role="alert">{{ message }}</p>
+
+        <a href="{{ url_for('place.index') }}">
+            Return to Places
+        </a>
+    </div>
+{% endblock %}

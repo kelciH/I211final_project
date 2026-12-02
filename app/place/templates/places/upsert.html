@@ -1,0 +1,48 @@
+{% extends 'index.html' %}
+
+{% block css %}
+    {{ super() }}
+    <link
+        rel="stylesheet"
+        href="{{ url_for('place.static', filename='place.css', v='2') }}"
+    >
+{% endblock %}
+
+{% block pageTitle %}{{ title }}{% endblock %}
+
+{% block content %}
+    <div class="placesContent">
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <!-- Display validation errors, including form protection errors. -->
+            {% if form.errors %}
+                <div role="alert">
+                    <p>Please correct the following:</p>
+                    <ul>
+                        {% for field_name, errors in form.errors.items() %}
+                            {% for error in errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            <p>
+                {{ form.place.label }}<br>
+                {{ form.place(size=40, maxlength=100) }}
+            </p>
+
+            <p>
+                {{ form.description.label }}<br>
+                {{ form.description(rows=5, cols=40, maxlength=500) }}
+            </p>
+
+            <p>
+                {{ form.submit() }}
+                <a href="{{ url_for('place.index') }}">Cancel</a>
+            </p>
+        </form>
+    </div>
+{% endblock %}

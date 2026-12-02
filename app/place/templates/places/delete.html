@@ -1,0 +1,50 @@
+{% extends 'index.html' %}
+
+{% block css %}
+    {{ super() }}
+    <link
+        rel="stylesheet"
+        href="{{ url_for('place.static', filename='place.css', v='2') }}"
+    >
+{% endblock %}
+
+{% block pageTitle %}Delete Place{% endblock %}
+
+{% block content %}
+    <div class="placesContent">
+        <h2>Delete {{ place.place }}?</h2>
+
+        <p>
+            Description: {{ place.description or "No description provided." }}
+        </p>
+
+        <p>
+            This action permanently removes the place.
+            Places connected to other records cannot be deleted.
+        </p>
+
+        <form
+            method="POST"
+            action="{{ url_for('place.delete', place_id=place.place_id) }}"
+        >
+            {{ form.hidden_tag() }}
+
+            {% if form.errors %}
+                <div role="alert">
+                    <p>The confirmation could not be processed:</p>
+                    <ul>
+                        {% for field_name, errors in form.errors.items() %}
+                            {% for error in errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            {{ form.submit() }}
+
+            <a href="{{ url_for('place.index') }}">Cancel</a>
+        </form>
+    </div>
+{% endblock %}

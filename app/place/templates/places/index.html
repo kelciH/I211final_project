@@ -4,7 +4,7 @@
     {{ super() }}
     <link
         rel="stylesheet"
-        href="{{ url_for('place.static', filename='place.css', v='2') }}"
+        href="{{ url_for('place.static', filename='place.css', v='3') }}"
     >
 {% endblock %}
 
@@ -13,12 +13,25 @@
 {% block content %}
     <div class="placesContent">
         <p class="placesIntro">
-            View the stores, employers, and other places in your tracker.
+            View your places and their connected spending categories.
+            Descriptions explain the type of place, while categories
+            explain how its spending is grouped.
+        </p>
+
+        <!-- Open the form for adding a new place. -->
+        <p>
+            <a
+                href="{{ url_for('place.create') }}"
+                class="placeButton placeButtonAdd"
+            >
+                + Add Place
+            </a>
         </p>
 
         <!-- Submit search words through the URL. -->
-        <form method="get" action="{{ url_for('place.index') }}">
+        <form method="GET" action="{{ url_for('place.index') }}">
             <label for="search">Search places:</label>
+
             <input
                 type="search"
                 id="search"
@@ -26,12 +39,16 @@
                 value="{{ search }}"
                 placeholder="Example: coffee grocery"
             >
+
             <button type="submit">Search</button>
+
             <a href="{{ url_for('place.index') }}">Show all</a>
         </form>
 
-        <p>Enter one or more words to search names and descriptions.
-            Results can match any word.</p>
+        <p>
+            Enter one or more words to search names and descriptions.
+            Results can match any word.
+        </p>
 
         <table class="placesTable">
             <thead>
@@ -39,6 +56,8 @@
                     <th scope="col">ID</th>
                     <th scope="col">Place</th>
                     <th scope="col">Description</th>
+                    <th scope="col">Categories</th>
+                    <th scope="col">Actions</th>
                 </tr>
             </thead>
 
@@ -46,12 +65,45 @@
                 {% for place in places %}
                     <tr>
                         <td>{{ place.place_id }}</td>
-                        <td class="placeName">{{ place.place or "" }}</td>
-                        <td>{{ place.description or "" }}</td>
+
+                        <td class="placeName">
+                            {{ place.place or "" }}
+                        </td>
+
+                        <td>
+                            {{ place.description or "" }}
+                        </td>
+
+                        <!-- Access categories through the ORM relationship. -->
+                        <td>
+                            {% for category in place.categories %}
+                                {{ category.category }}{% if not loop.last %}, {% endif %}
+                            {% else %}
+                                No category assigned
+                            {% endfor %}
+                        </td>
+
+                        <td>
+                            <div class="placeActions">
+                                <a
+                                    href="{{ url_for('place.edit', place_id=place.place_id) }}"
+                                    class="placeButton"
+                                >
+                                    Edit
+                                </a>
+
+                                <a
+                                    href="{{ url_for('place.delete', place_id=place.place_id) }}"
+                                    class="placeButton placeButtonDelete"
+                                >
+                                    Delete
+                                </a>
+                            </div>
+                        </td>
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="3" class="placesEmpty">
+                        <td colspan="5" class="placesEmpty">
                             {% if search %}
                                 No places matched your search.
                             {% else %}
