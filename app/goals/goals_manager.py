@@ -99,57 +99,66 @@ class GoalsManager:
         except Exception as e:
             GoalsManager.handle_exceptions(e)
 
+# FIXING PHASE 3: added try and except blocks to code below
+
     @staticmethod
     def get_goals_by_amount(min_amount=None, max_amount=None):
         # Preserve the original amount-filtering method.
-        return GoalsManager.get_goals(
-            min_amount=min_amount,
-            max_amount=max_amount
-        )
+        try:
+            return GoalsManager.get_goals(
+                min_amount=min_amount,
+                max_amount=max_amount
+            )
+
+        except Exception as e:
+            GoalsManager.handle_exceptions(e)
 
     @staticmethod
     def sort_goals_by_time(direction, stmt=None):
         # Sort timeframe labels alphabetically.
-        if stmt is None:
-            stmt = select(Goals)
+        try:
+            if stmt is None:
+                stmt = select(Goals)
 
-        if direction == "asc":
-            return stmt.order_by(Goals.goal_timeframe.asc())
-        elif direction == "desc":
-            return stmt.order_by(Goals.goal_timeframe.desc())
+            if direction == "asc":
+                return stmt.order_by(Goals.goal_timeframe.asc())
+            elif direction == "desc":
+                return stmt.order_by(Goals.goal_timeframe.desc())
 
-        raise InvalidSortingException(
-        )
+        except Exception as e:
+            GoalsManager.handle_exceptions(e)
 
     @staticmethod
     def sort_goals_by_type(direction, stmt=None):
         # Sort goal types alphabetically.
-        if stmt is None:
-            stmt = select(Goals)
+        try:
+            if stmt is None:
+                stmt = select(Goals)
 
-        if direction == "asc":
-            return stmt.order_by(Goals.goal_type.asc())
-        elif direction == "desc":
-            return stmt.order_by(Goals.goal_type.desc())
+            if direction == "asc":
+                return stmt.order_by(Goals.goal_type.asc())
+            elif direction == "desc":
+                return stmt.order_by(Goals.goal_type.desc())
 
-        raise InvalidSortingException(
-        )
+        except Exception as e:
+            GoalsManager.handle_exceptions(e)
 
     @staticmethod
     def sort_goals_by_amount(direction, stmt=None):
         # Sort goal amounts numerically.
-        if stmt is None:
-            stmt = select(Goals)
+        try:
+            if stmt is None:
+                stmt = select(Goals)
 
-        if direction == "asc":
-            return stmt.order_by(Goals.goal_amount.asc())
-        elif direction == "desc":
-            return stmt.order_by(Goals.goal_amount.desc())
+            if direction == "asc":
+                return stmt.order_by(Goals.goal_amount.asc())
+            elif direction == "desc":
+                return stmt.order_by(Goals.goal_amount.desc())
 
-        raise InvalidSortingException(
-        )
+        except Exception as e:
+            GoalsManager.handle_exceptions(e)
 
-        # Create a new movie
+        # Create a new goal
     @staticmethod
     def create_goal(goal_data) -> int:
         try:
@@ -164,7 +173,7 @@ class GoalsManager:
             print("CREATE GOAL ERROR:", repr(e))
             GoalsManager.handle_exceptions(e)
 
-        # Update an existing movie
+        # Update an existing goal
     @staticmethod
     def update_goal(updated_data) -> bool:
         try:
@@ -175,7 +184,7 @@ class GoalsManager:
             if not goal:
                 raise GoalNotFoundException(f"Goal with ID '{goal_id}' not found.")
 
-            # Update the movie's attributes
+            # Update the goal's attributes
             for key, value in updated_data.items():
                 if hasattr(goal, key):
                     setattr(goal, key, value)

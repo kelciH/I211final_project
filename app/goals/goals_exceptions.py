@@ -4,11 +4,11 @@
 # Description: goal exceptions
 
 class GoalException(Exception):
-    # Base exception class for movie-specific exceptions
+    # Base exception class for goal-specific exceptions
     pass
 
 class GoalNotFoundException(GoalException):
-    # Exception raised when a movie is not found in the database
+    # Exception raised when a goal is not found in the database
     pass
 
 class InvalidSortingException(GoalException):

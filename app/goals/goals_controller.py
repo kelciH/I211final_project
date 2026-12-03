@@ -47,15 +47,12 @@ class GoalsController:
             print("TEMPLATE ERROR:", repr(error))
             raise GoalException("We couldn't display the goals page. Please try again later.") from error
 
-# Create a new movie
+# Create a new goal
     @staticmethod
     def create():
         # Instantiate the form
         form = GoalForm()
         print("CREATE METHOD STARTED")
-        # # Populate genre choices dynamically
-        # genres = GoalsManager.get_goals_by_amount()
-        # form.amount.choices = [(g.genre_id, g.genre) for g in genres]
 
         # Handle form submission: POST request + validation
         if form.validate_on_submit():
@@ -73,7 +70,7 @@ class GoalsController:
             goal = GoalsManager.create_goal(goal_data)
             print("GOAL CREATE:", goal)
 
-            # Redirect to the detail page
+            # Redirect to the home page
             flash(f"Goal added successfully.", "success")
             return redirect(url_for('goals.goals'))
         # If validation failed, display errors
@@ -88,19 +85,15 @@ class GoalsController:
         return render_template('upsert.html', form=form,
                                title="Create New Goal", goal_id=None)
 
-        # Edit an existing movie
+        # Edit an existing goal
 
     @staticmethod
     def edit(goal_id):
-        # 1. Retrieve the movie from the database
+        # 1. Retrieve the goal from the database
         goal = GoalsManager.get_goal(goal_id)
 
-        # 2. Instantiate the form and pre-populate it with the movie object
+        # 2. Instantiate the form and pre-populate it with the goal object
         form = GoalForm(obj=goal)
-
-        # # 3. Populate genre choices
-        # genres = MovieManager.get_movie_genres()
-        # form.genre_id.choices = [(g.genre_id, g.genre) for g in genres]
 
         # 4. Handle POST (Form Submission)
         if form.validate_on_submit():
@@ -108,10 +101,10 @@ class GoalsController:
             updated_data = {k: v for k, v in form.data.items()
                             if k not in ['submit', 'csrf_token']}
 
-            # Add the movie_id to the data
+            # Add the goal_id to the data
             updated_data['goal_id'] = goal_id
 
-            # Update the movie in the database
+            # Update the goal in the database
             GoalsManager.update_goal(updated_data)
 
             flash("The goal has been successfully updated.", "info")
