@@ -46,6 +46,6 @@ Corrections for Phase 3:
 - Updated get_places() to load related categories using selectinload().
 - Added centralized Places error handlers in app/__init__.py for invalid input, missing records, and records that cannot be deleted because they are in use. These handlers display errors/place_error.html with helpful messages.
 - Kept database queries and data changes in the manager layer and routes in a separate routes.py file.
-
+- added try/except to goals functions and updated code
 
 
