@@ -1,5 +1,6 @@
 .goalsContent {
     margin-bottom: 30px;
+    max-width: 1400px;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -9,10 +10,10 @@
 }
 
 .goalCard {
-    width: 800px;
+    width: 500px;
     min-height: 120px;
-    border: solid 3px saddlebrown;
-
+    /*border: solid 3px saddlebrown;*/
+    background-color: saddlebrown;
     padding: 10px;
     margin: 30px;
     display: flex;
@@ -28,7 +29,7 @@
 }
 
 .goalDetails {
-    width: 700px;
+    width: 400px;
     height: 30px;
     font-size: 20px;
 
@@ -36,7 +37,15 @@
     align-items: center;
     justify-content: space-evenly;
 
-    border: solid 3px antiquewhite;
+    /*border: solid 3px antiquewhite;*/
+}
+
+.goalsForm {
+    width: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
 }
 
 .goalsFilter {
@@ -45,6 +54,7 @@
     display: flex;
     align-items: center;
     justify-content: space-evenly;
+    flex-wrap: wrap;
 }
 
 .filterBtns {
