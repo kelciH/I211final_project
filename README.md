@@ -2,9 +2,12 @@
 ### This is the final project for I211.
 
 **Team Member Contributions for Phase 4:**
+
 Kelci:
-- added the filtering feature on goals page
-- worked with team to finish project
+  - added create/edit/delete for the goals page
+  - edited the documentation
+  - edited the README file
+  - helped get the project to completion
 
 Jacianna:
 Phase 4 Contributions:
