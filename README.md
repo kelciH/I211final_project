@@ -29,6 +29,7 @@ remain.
 Fernando:
 - Added the sorting feature to goals page
 - Worked with team to finish project
+- Implemented add, edit, and delete features to categories page
 
 **Instructions for Installing Dependencies:**
 - Install SQLAlchemy using the button provided by PyCharm or 'pip install sqlalchemy'
