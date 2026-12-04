@@ -5,9 +5,22 @@
 
 from . import bp
 from .category_controller import CategoryController
+from .category_form import CategoryForm
 
 
 @bp.route("/")
 def categories():
    # send requests for the Categories page to its controller.
     return CategoryController.index()
+
+@bp.route('/create', methods = ['GET', 'POST'])
+def create():
+    return CategoryController.create()
+
+@bp.route('/<int:category_id>/edit', methods = ['GET', 'POST'])
+def edit(category_id):
+    return CategoryController.edit(category_id)
+
+@bp.route('/<int:category_id>/delete', methods=['GET'])
+def delete(category_id):
+    return CategoryController.delete_category(category_id)
