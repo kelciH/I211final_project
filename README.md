@@ -1,13 +1,12 @@
 # Personal Finance Tracker
 ### This is the final project for I211.
 
-**Team Member Contributions for Phase 4:**
+**Team Member Contributions for Phase 5:**
 
 Kelci:
-  - added create/edit/delete for the goals page
-  - edited the documentation
-  - edited the README file
-  - helped get the project to completion
+  - added user registration, login, and logout
+  - added to the Phase 5 documentation
+  - helped get project to completion
 
 Jacianna:
 Phase 4 Contributions:
