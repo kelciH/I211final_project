@@ -48,6 +48,13 @@ def create_app():
         PlaceInUseException
     )
 
+    @app.errorhandler(403)
+    def handle_access_denied(error):
+        # Explain why the user's role does not allow an action.
+        return render_template("errors/403.html"), 403
+
+
+
     @app.errorhandler(PlaceNotFoundException)
     def handle_place_not_found(error):
         # Show a friendly response when a place does not exist.
