@@ -1,0 +1,43 @@
+{% extends 'auth/base.html' %}
+{% block title %}User Registration{% endblock %}
+{% block auth_content %}
+    <h2>User Registration</h2>
+    <div class="auth-outer">
+        <form method="post">
+            <div class="auth-inner">
+                <div class="left">
+                    {{ form.hidden_tag() }}
+                    <div class="auth-row">
+                        {{ form.fullname.label }}
+                        <i class='bx bx-user-circle'></i>
+                        {{ form.fullname(placeholder="Fullname") }}<br>
+                    </div>
+                    <div class="auth-row">
+                        {{ form.email.label }}
+                        <i class='bx bx-envelope'></i>
+                        {{ form.email(placeholder="Email") }}<br>
+                    </div>
+                    <div class="auth-row">
+                        {{ form.username.label }}
+                        <i class='bx bx-user'></i>
+                        {{ form.username(placeholder="Username") }}<br>
+                    </div>
+                    <div class="auth-row">
+                        {{ form.password.label }}
+                        <i class='bx bx-lock'></i>
+                        {{ form.password(placeholder="Password") }}<br>
+                    </div>
+                    <div class="auth-row">
+                        {{ form.submit() }}
+                    </div>
+                    <div class="auth-row">
+                        Already have an account? <a href="{{ url_for('auth.login') }}">Log in Now</a>
+                    </div>
+                </div>
+                <div class="right">
+                    <img src="{{ url_for('auth.static', filename='img/registration.png') }}" alt="Registration">
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock %}

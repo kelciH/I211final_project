@@ -1,0 +1,91 @@
+div.user-navbar {
+    margin-top: 5px;
+    float: right;
+}
+
+div.user-navbar a {
+    margin-left: 10px;
+}
+
+div.user-container {
+    margin-top: 10px;
+}
+
+/* styles for the media collection */
+div.media-group {
+    margin-bottom: 20px;
+}
+
+div.media-item {
+    display: flex;
+    flex-direction: row;
+    border: 1px solid #ddd;
+    margin-bottom: -1px;
+}
+
+div.media-item .header {
+    font-weight: bold;
+}
+
+div.media-item .col1 {
+    width: 10%;
+    border-right: 1px solid #ddd;
+    padding: 10px;
+}
+
+div.media-item .col2 {
+    width: 60%;
+    border-right: 1px solid #ddd;
+    padding: 10px;
+}
+
+div.media-item .col3 {
+    width: 15%;
+    border-right: 1px solid #ddd;
+    padding: 10px;
+}
+
+div.media-item .col4 {
+    width: 15%;
+    padding: 10px;
+}
+
+
+/* styles for the user profile page */
+#user-profile-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.user-tile {
+    min-width: 45%;
+    float: left;
+    border-radius: 10px;
+    -webkit-box-shadow: 2px 2px 5px 2px rgba(204, 204, 204, 1);
+    -moz-box-shadow: 2px 2px 5px 2px rgba(204, 204, 204, 1);
+    box-shadow: 2px 2px 5px 2px rgba(204, 204, 204, 1);
+    padding: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.user-tile .left {
+    float: left;
+    width: 20%;
+}
+
+.user-tile .left img {
+    width: 48px;
+}
+
+.user-tile .middle {
+    float: left;
+    width: 60%;
+}
+
+.user-tile .right {
+    float: left;
+}

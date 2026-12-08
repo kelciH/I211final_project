@@ -45,7 +45,7 @@ a {
 
 .linkBox {
   width: 200px;
-  height: 100px;
+  height: 50px;
   border: solid 3px saddlebrown;
 
   display: flex;
@@ -53,3 +53,69 @@ a {
   justify-content: space-evenly;
   font-size: 40px;
 }
+
+.homeLogin {
+  width: 400px;
+  font-weight: bold;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+
+  justify-content: space-evenly;
+}
+
+.loginBtn {
+  height: 30px;
+  width: 150px;
+  border: solid 3px saddlebrown;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+
+}
+/* styles for the user menu */
+.user-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.bx {
+    font-size: 14px;
+}
+
+.user-dropdown-menu {
+    display: none;
+    position: absolute;
+    width: 120px;
+    min-width: 90px;
+    text-align: left;
+    padding: 0 5px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    right: 0;
+    z-index: 1;
+}
+
+.user-dropdown-menu.show {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.user-dropdown-menu a {
+    color: black;
+    width: 100%;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+/* classes to show or hide a block */
+.show {
+    display: block;
+}
+
+.hide {
+    display: none;
+}
+

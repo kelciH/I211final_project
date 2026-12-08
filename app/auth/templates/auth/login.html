@@ -1,0 +1,37 @@
+{% extends 'auth/base.html' %}
+{% block title %}User Login{% endblock %}
+{% block auth_content %}
+    <h2>User Login</h2>
+    <div class="auth-outer">
+        <div class="auth-inner">
+            <div class="left">
+                <form method="post">
+                    {{ form.hidden_tag() }}
+                    <div class="auth-row">
+                        {{ form.username.label }}
+                        <i class='bx bx-user'></i>
+                        {{ form.username(placeholder="Username") }}
+                    </div>
+                    <div class="auth-row">
+                        {{ form.password.label }}
+                        <i class='bx bx-lock'></i>
+                        {{ form.password(placeholder="Password") }}
+                    </div>
+                    <div class="auth-row-inline">
+                        {{ form.remember() }}
+                        {{ form.remember.label }}
+                    </div>
+                    <div class="auth-row">
+                        {{ form.submit() }}
+                    </div>
+                </form>
+                <div class="auth-row">
+                    Don't have an account? <a href="{{ url_for('auth.register') }}">Sign Up Now</a>
+                </div>
+            </div>
+            <div class="right">
+                <img src="{{ url_for('auth.static', filename='img/login.png') }}" alt="">
+            </div>
+        </div>
+    </div>
+{% endblock %}

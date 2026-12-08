@@ -16,12 +16,30 @@
         <a href="{{ url_for('goals.goals') }}">Goals</a>
         <a href="{{ url_for('place.index') }}">Place</a>
         <a href="{{ url_for('categories.categories') }}">Categories</a>
+          <div class="user-dropdown">
+            {% set menu = current_user.fullname if current_user.is_authenticated else "User Menu" %}
+            <a id="main-navbar-user" href="#">{{ menu }}<i class="bx bxs-chevrons-down"></i></a>
+            <div id="user-dropdown-menu" class="user-dropdown-menu">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('user.profile', user_id=current_user.user_id) }}"><i class="bx bxs-user-detail"></i> Profile</a>
+                    <a href="{{ url_for('auth.logout') }}"><i class="bx bx-log-out-circle"></i> Logout</a>
+                {% else %}
+                    <a href="{{ url_for('user.index') }}"><i class="bx bx-home-heart"></i> Home</a>
+                    <a href="{{ url_for('auth.register') }}"><i class="bx bx-registered"></i> Register</a>
+                    <a href="{{ url_for('auth.login') }}"><i class="bx bx-log-in-circle"></i> Login</a>
+                {% endif %}
+            </div>
+        </div>
 
       </div>
       <div class="title-header">{% block pageTitle %}Personal Finance Tracker {% endblock %}</div>
 
       {% block content %}
           <h1>Welcome to your finance tracker!</h1>
+
+          <div class="homeLogin">
+              <a href="{{ url_for('auth.login') }}" class="loginBtn">Login</a>
+          </div>
           <div class="links">
 
         <a href="{{ url_for('goals.goals') }}"><div class="linkBox">Goals</div></a>
@@ -36,5 +54,7 @@
           </div>
       {% endblock %}
     </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
   </body>
 </html>

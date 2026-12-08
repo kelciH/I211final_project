@@ -3,7 +3,7 @@
 # File: __init__.py
 # Description: initializing the flask application
 from flask import Flask, render_template
-from extensions import db
+from extensions import db, login_manager, bcrypt
 from database import init_db
 
 
@@ -16,6 +16,8 @@ def create_app():
 
     # configure and initialize the SQLite database
     init_db(app)
+    login_manager.init_app(app)
+    bcrypt.init_app(app)
 
     # Initialize Flask extensions
     db.init_app(app)
@@ -29,6 +31,12 @@ def create_app():
 
     from .categories import bp as categories_bp
     app.register_blueprint(categories_bp)
+
+    from .user import bp as user_bp
+    app.register_blueprint(user_bp)
+
+    from .auth import bp as auth_bp
+    app.register_blueprint(auth_bp)
 
     # Use relative imports for all domain exceptions.
     from .goals.goals_exceptions import GoalException

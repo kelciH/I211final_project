@@ -1,0 +1,22 @@
+{% extends 'auth/base.html' %}
+{% block title %}User Logout{% endblock %}
+{% block auth_content %}
+    <h2>User Logout</h2>
+     <div class="auth-outer" style="width: 490px">
+        <div class="auth-inner">
+            <form method="post" style="width: 100%;">
+                <h4>Are you sure you want to log out?</h4>
+                <div class="auth-row">
+                    <button type="submit">
+                        <img style="width: 24px; vertical-align: middle; margin-right: 10px"
+                             src="{{ url_for("auth.static", filename='img/yes.png') }}" alt="Yes">Logout
+                    </button>&nbsp;
+                    <button><a href="{{ url_for('user.index') }}">
+                        <img style="width: 24px; vertical-align: middle; margin-right: 10px"
+                             src="{{ url_for("auth.static", filename='img/no.png') }}" alt="No">Cancel</a></button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+{% endblock %}

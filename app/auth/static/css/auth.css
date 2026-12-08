@@ -1,0 +1,92 @@
+/*styles for login and registration forms*/
+div#auth-container {
+    width: 100%;
+    padding-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+div.auth-outer {
+    width: 80%;
+    margin: 0 auto;
+    background-color: white;
+    text-align: center;
+    border-radius: 10px;
+    -webkit-box-shadow: 2px 2px 5px 2px rgba(204, 204, 204, 1);
+    -moz-box-shadow: 2px 2px 5px 2px rgba(204, 204, 204, 1);
+    box-shadow: 2px 2px 5px 2px rgba(204, 204, 204, 1);
+}
+
+
+div.auth-inner {
+    text-align: left;
+    vertical-align: top;
+    background-color: white;
+    padding: 10px 30px 30px 30px;
+    display: flex;
+    border-radius: 10px;
+}
+
+div.auth-inner .left {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+div.auth-inner .right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+div.auth-inner img {
+    width: 400px;
+}
+
+div.auth-row {
+    padding: 10px 0;
+}
+
+div.auth-row button {
+    width: 210px;
+    color: black;
+    background-color: #f0f0f0;
+    border: 1px solid #eeeeee;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+div.auth-row button > a {
+    color: black;
+    text-decoration: none;
+}
+
+div.auth-row button:hover
+{
+    border: 1px solid #666666;
+    background-color: #dddddd;
+}
+
+div.auth-row label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+div.auth-row input {
+    width: 300px;
+    border: none;
+    border-bottom: 1px solid black;
+    padding: 5px 5px 5px 20px;
+}
+
+div.auth-row .bx {
+    position: absolute;
+    padding-top: 5px;
+    padding-left: 2px;
+}
