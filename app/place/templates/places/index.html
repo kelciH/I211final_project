@@ -11,6 +11,8 @@
 {% block pageTitle %}My Places{% endblock %}
 
 {% block content %}
+   {% set is_admin = current_user.is_authenticated
+        and (current_user.role or '')|trim|lower == 'admin' %}
     <div class="placesContent">
         <p class="placesIntro">
             View your places and their connected spending categories.
@@ -19,6 +21,7 @@
         </p>
 
         <!-- Open the form for adding a new place. -->
+        {% if is_admin %}
         <p>
             <a
                 href="{{ url_for('place.create') }}"
@@ -27,6 +30,7 @@
                 + Add Place
             </a>
         </p>
+        {% endif %}
 
         <!-- Submit search words through the URL. -->
         <form method="GET" action="{{ url_for('place.index') }}">
@@ -57,7 +61,9 @@
                     <th scope="col">Place</th>
                     <th scope="col">Description</th>
                     <th scope="col">Categories</th>
+                    {% if is_admin %}
                     <th scope="col">Actions</th>
+                    {% endif %}
                 </tr>
             </thead>
 
@@ -83,6 +89,7 @@
                             {% endfor %}
                         </td>
 
+                    {% if is_admin %}
                         <td>
                             <div class="placeActions">
                                 <a
@@ -103,7 +110,7 @@
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="5" class="placesEmpty">
+                        <td colspan="{{ 5 if is_admin else 4 }}" class="placesEmpty">
                             {% if search %}
                                 No places matched your search.
                             {% else %}
