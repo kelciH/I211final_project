@@ -3,6 +3,9 @@
 # File: routes.py
 # Description: Send Goals page requests to its controller.
 
+from flask_login import login_required
+
+from auth.auth_tools import role_required
 from . import bp
 from .goals_controller import GoalsController
 
@@ -14,16 +17,22 @@ def goals():
 
 # Create new goal
 @bp.route('/create', methods=['GET', 'POST'])
+@login_required
+@role_required("admin")
 def create():
     return GoalsController.create()
 
 # Edit an existing goal
 @bp.route('/<int:goal_id>/edit', methods=['GET', 'POST'])
+@login_required
+@role_required("admin")
 def edit(goal_id):
     return GoalsController.edit(goal_id)
 
 # Delete an existing goal
 @bp.route('/<int:goal_id>/delete', methods=['POST'])
+@login_required
+@role_required("admin")
 def delete(goal_id):
     return GoalsController.delete(goal_id)
 
