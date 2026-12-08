@@ -5,7 +5,7 @@
 
 from flask_login import login_required
 
-from auth.auth_tools import role_required
+from app.auth.auth_tools import role_required
 from . import bp
 from .category_controller import CategoryController
 from .category_form import CategoryForm
