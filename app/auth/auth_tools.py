@@ -4,7 +4,7 @@
 # Description: the tools used in auth
 
 from functools import wraps
-from flask import flash, redirect, url_for, request
+from flask import flash, redirect, url_for, request, abort
 from flask_login import current_user
 from extensions import db, login_manager
 from sqlalchemy import select
@@ -48,4 +48,4 @@ def role_required(*roles):
 
         return wrapper
 
-    return
+    return decorator
