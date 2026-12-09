@@ -37,9 +37,11 @@
       {% block content %}
           <h1>Welcome to your finance tracker!</h1>
 
+          {% if not current_user.is_authenticated %}
           <div class="homeLogin">
               <a href="{{ url_for('auth.login') }}" class="loginBtn">Login</a>
           </div>
+          {% endif %}
           <div class="links">
 
         <a href="{{ url_for('goals.goals') }}"><div class="linkBox">Goals</div></a>
