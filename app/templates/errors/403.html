@@ -1,0 +1,19 @@
+{% extends "index.html" %}
+
+{% block pageTitle %}Access Denied{% endblock %}
+
+{% block content %}
+    <div class="accessDenied">
+        <h2>You do not have permission to perform this action.</h2>
+
+        <p>
+            Only administrators can add, edit, or delete records.
+            You can still view records and use the available search
+            and filtering options.
+        </p>
+
+        <a href="{{ url_for('place.index') }}">
+            Return to Places
+        </a>
+    </div>
+{% endblock %}
