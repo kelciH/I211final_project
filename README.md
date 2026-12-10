@@ -23,9 +23,9 @@ How to Test My Features:
 remain.
 
 Fernando:
-- Added the sorting feature to goals page
-- Worked with team to finish project
-- Implemented add, edit, and delete features to categories page
+- Assisted in bug-fixing and troubleshooting issues with page loading and displaying proper elements based on authentication.
+- Assisted in filling out Phase 5 document
+- Helped get project to completion
 
 **Instructions for Installing Dependencies:**
 - Install SQLAlchemy using the button provided by PyCharm or 'pip install sqlalchemy'
