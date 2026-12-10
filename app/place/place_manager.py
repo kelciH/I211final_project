@@ -2,7 +2,7 @@
 # Date: 11/11/2026
 # File: place_manager.py
 # Description: Retrieve places from the database.
-
+from flask import abort
 from sqlalchemy import select, or_
 from sqlalchemy.orm import selectinload
 from sqlalchemy.exc import SQLAlchemyError
@@ -179,6 +179,21 @@ class PlaceManager:
             raise PlaceException(
                 "We couldn't delete this place. Please try again later."
             ) from error
+
+    @staticmethod
+    def handle_exceptions(error):
+        # Reset the session and pass errors to the central handlers.
+        db.session.rollback()
+
+        if isinstance(error, (PlaceException, PlaceNotFoundException, InvalidPlaceException, PlaceInUseException)):
+            abort(404, description=str(e))
+        elif isinstance(error, SQLAlchemyError):
+            # Database-specific errors are handled as internal server errors
+            abort(500, description=f"A database error occurred: {str(error)}")
+        else:
+            # all other exceptions are treated as internal server errors
+            abort(500, description=str(error))
+
 
 
 

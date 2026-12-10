@@ -40,6 +40,9 @@ Fernando:
 - Make sure the database is linked before running project
 - Login with: username = trial and password = password; to access Admin status and check the edit/add/delete functions
 
+**Corrections for Phase 4:**
+- Added the handle_exceptions function at the bottom of place_manager
+
 [//]: # (Corrections for Phase 3:)
 
 [//]: # (- Added a Categories column to the Places page at /places/. It displays related data through the Place.categories ORM relationship.)
