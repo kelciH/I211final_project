@@ -5,6 +5,7 @@
 
 from flask_login import login_required
 
+
 from app.auth.auth_tools import role_required
 from . import bp
 from .goals_controller import GoalsController
@@ -35,5 +36,8 @@ def edit(goal_id):
 @role_required("admin")
 def delete(goal_id):
     return GoalsController.delete(goal_id)
+
+
+
 
 
