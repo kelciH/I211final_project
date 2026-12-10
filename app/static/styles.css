@@ -118,4 +118,33 @@ a {
 .hide {
     display: none;
 }
+/* Display authorization errors using the website's colors. */
+.accessDenied {
+    width: 90%;
+    max-width: 650px;
+    margin: 30px auto 50px;
+    padding: 25px;
+    box-sizing: border-box;
+    border: 2px solid saddlebrown;
+    background-color: #fffaf3;
+    text-align: center;
+}
+
+.accessDenied p {
+    line-height: 1.6;
+}
+
+.accessDenied a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background-color: saddlebrown;
+    color: white;
+    text-decoration: none;
+}
+
+.accessDenied a:hover,
+.accessDenied a:focus {
+    background-color: #663311;
+}
 
