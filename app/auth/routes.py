@@ -2,7 +2,6 @@
 # Date: 12/8/26
 # File: routes.py
 # Description: the auth routes
-
 from flask_login import login_required
 
 from . import bp
@@ -19,7 +18,7 @@ def login():
     return AuthController.login()
 
 # user logout
-@login_required
 @bp.route('/logout', methods=['GET', 'POST'])
+@login_required
 def logout():
     return AuthController.logout()
