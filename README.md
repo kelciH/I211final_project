@@ -9,12 +9,9 @@ Kelci:
   - helped get project to completion
 
 Jacianna:
-Phase 4 Contributions:
-- Added create, edit, and delete features to the Places page place_manager.py.
-- Created forms and templates for adding places, editing existing information, and confirming deletion.
-- Added form validation and checks that prevent deleting places connected to categories, transactions, or earning records.
-- Connected the features through the Places routes and controller while keeping the existing search working.
-- Styled the Add Place, Edit, and Delete buttons to match the website.
+- implemented role-base access control using the role_required decorator. 
+- Restricted create, edit, and delete actions for Places, Goals, and Categories to admin accounts.
+- Added a centralized 403 error handler in app/__init__.py and an Access Denied page at app/templates/errors/403.html.
 
 How to Test My Features:
 - Open /places/ and search by place name or description.
@@ -34,9 +31,11 @@ Fernando:
 - Install SQLAlchemy using the button provided by PyCharm or 'pip install sqlalchemy'
 
 **Features Implemented and How to Test Them (Include URLs):**
+- Role-based access control: Log in as a regular user and open /places/, /goals/, and /categories/. The records should display without Add, Edit, or Delete controls.
 - Run the main.py file and open the link on your local 5000 port
 
 **Notes for Instructor and TA:**
+- New accounts receive the User role by default. Admin permissions are assigned separately.
 - Open a Flask application
 - Make sure the database is linked before running project
 
