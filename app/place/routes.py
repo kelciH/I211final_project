@@ -11,7 +11,7 @@ from app.auth.auth_tools import role_required
 
 
 @bp.route("/")
-@login_required
+
 def index():
     # Display places and search results.
     return PlaceController.index()
