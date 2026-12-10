@@ -15,6 +15,7 @@ def index():
     # Display places and search results.
     return PlaceController.index()
 
+
 @bp.route("/create", methods=["GET", "POST"])
 @login_required
 @role_required("admin")
@@ -36,3 +37,4 @@ def edit(place_id):
 def delete(place_id):
     # Display the confirmation page or process confirmed deletion.
     return PlaceController.delete(place_id)
+
