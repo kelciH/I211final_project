@@ -33,3 +33,4 @@ def edit(category_id):
 @role_required("admin")
 def delete(category_id):
     return CategoryController.delete_category(category_id)
+
