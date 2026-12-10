@@ -38,13 +38,20 @@ Fernando:
 - New accounts receive the User role by default. Admin permissions are assigned separately.
 - Open a Flask application
 - Make sure the database is linked before running project
+- Login with: username = trial and password = password; to access Admin status and check the edit/add/delete functions
 
-Corrections for Phase 3:
-- Added a Categories column to the Places page at /places/. It displays related data through the Place.categories ORM relationship.
-- Clarified that a place's description explains the type of location, while its category explains how spending is grouped. For example, Bookstore is a description, while Fun is a spending category.
-- Updated get_places() to load related categories using selectinload().
-- Added centralized Places error handlers in app/__init__.py for invalid input, missing records, and records that cannot be deleted because they are in use. These handlers display errors/place_error.html with helpful messages.
-- Kept database queries and data changes in the manager layer and routes in a separate routes.py file.
-- added try/except to goals functions and updated code
+[//]: # (Corrections for Phase 3:)
+
+[//]: # (- Added a Categories column to the Places page at /places/. It displays related data through the Place.categories ORM relationship.)
+
+[//]: # (- Clarified that a place's description explains the type of location, while its category explains how spending is grouped. For example, Bookstore is a description, while Fun is a spending category.)
+
+[//]: # (- Updated get_places&#40;&#41; to load related categories using selectinload&#40;&#41;.)
+
+[//]: # (- Added centralized Places error handlers in app/__init__.py for invalid input, missing records, and records that cannot be deleted because they are in use. These handlers display errors/place_error.html with helpful messages.)
+
+[//]: # (- Kept database queries and data changes in the manager layer and routes in a separate routes.py file.)
+
+[//]: # (- added try/except to goals functions and updated code)
 
 
