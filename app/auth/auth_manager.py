@@ -3,65 +3,102 @@
 # File: auth_manager.py
 # Description: def AuthManager
 
-from flask import abort, flash
 from sqlalchemy import select, or_
-from .auth_exceptions import UserAlreadyExistsException, InvalidCredentialsException
+from sqlalchemy.exc import SQLAlchemyError, IntegrityError
+
 from extensions import db, bcrypt
 from app.user.user import User
+from .auth_exceptions import (
+    UserAlreadyExistsException,
+    InvalidCredentialsException,
+    InvalidRegistrationException,
+    AuthenticationDatabaseException,
+)
 
 
 class AuthManager:
-    # user registration
+
     @staticmethod
     def register_user(fullname, email, username, password, role):
         try:
-            # Retrieve the user by username
-            stmt = select(User).where(or_(User.username == username, User.email == email))
-            user = db.session.scalar(stmt)
+            # Check whether the username or email is already used.
+            stmt = select(User).where(
+                or_(User.username == username, User.email == email)
+            )
 
-            # raise UserAlreadyExistsException if the user already exists
-            if user:
-                raise UserAlreadyExistsException(f"Registration failed. '{username}' or '{email}' already exists.")
+            existing_user = db.session.scalar(stmt)
 
-            hashed_password = (
-                bcrypt.generate_password_hash(password).decode('utf-8'))
+            if existing_user:
+                raise UserAlreadyExistsException(
+                    "That username or email is already registered."
+                )
 
-            # Create a User object
-            user = User(fullname=fullname, email=email, username=username,
-                        password=hashed_password, role=role)
+            # Bcrypt accepts passwords up to 72 bytes.
+            if len(password.encode("utf-8")) > 72:
+                raise InvalidRegistrationException(
+                    "Your password is too long. Please use a shorter password."
+                )
 
-            # Add the user to the database
+            # Store a password hash instead of the original password.
+            hashed_password = bcrypt.generate_password_hash(
+                password
+            ).decode("utf-8")
+
+            user = User(
+                fullname=fullname,
+                email=email,
+                username=username,
+                password=hashed_password,
+                role=role,
+            )
+
             db.session.add(user)
             db.session.commit()
-            return user
-        except Exception as e:
-            AuthManager.handle_exceptions(e)
 
-    # user authentication
+            return user
+
+        except IntegrityError as error:
+            # Handle a duplicate detected when saving the account.
+            db.session.rollback()
+            raise UserAlreadyExistsException(
+                "The account could not be created. "
+                "That username or email may already be registered."
+            ) from error
+
+        except SQLAlchemyError as error:
+            db.session.rollback()
+            raise AuthenticationDatabaseException(
+                "We couldn't create your account. Please try again later."
+            ) from error
+
     @staticmethod
     def authenticate_user(username, password):
         try:
-            # Check if the user already exists
+            # Find the account associated with the supplied username.
             stmt = select(User).where(User.username == username)
             user = db.session.scalar(stmt)
 
-            # Check if the password is correct
-            if user and bcrypt.check_password_hash(user.password, password):
-                return user
-            else:
-                # username or password is incorrect
-                raise InvalidCredentialsException("Username or password is incorrect.")
-        except Exception as e:
-            AuthManager.handle_exceptions(e)
+            password_matches = False
 
-    # Dedicated method for handling authentication related exceptions
-    @staticmethod
-    def handle_exceptions(e) -> None:
-        db.session.rollback()
-        if isinstance(e, (UserAlreadyExistsException, InvalidCredentialsException)):
-            flash(str(e), 'error')
-        elif isinstance(e, Exception):
-            abort(500, description=f"An unexpected error occurred: {str(e)}")
-        else:
-            abort(500, description="An unknown error occurred.")
+            if user:
+                try:
+                    password_matches = bcrypt.check_password_hash(
+                        user.password, password
+                    )
+                except (ValueError, TypeError):
+                    # Treat an unusable password hash as invalid credentials.
+                    password_matches = False
+
+            if not password_matches:
+                raise InvalidCredentialsException(
+                    "Username or password is incorrect."
+                )
+
+            return user
+
+        except SQLAlchemyError as error:
+            db.session.rollback()
+            raise AuthenticationDatabaseException(
+                "We couldn't log you in. Please try again later."
+            ) from error
 
