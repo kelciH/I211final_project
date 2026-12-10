@@ -33,6 +33,18 @@
 
       </div>
       <div class="title-header">{% block pageTitle %}Personal Finance Tracker {% endblock %}</div>
+    <!-- Display feedback messages on every page. -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="feedbackMessages" role="status">
+            {% for category, message in messages %}
+              <div class="feedbackMessage feedback-{{ category }}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
 
       {% block content %}
           <h1>Welcome to your finance tracker!</h1>
@@ -60,3 +72,4 @@
   <script src="{{ url_for('static', filename='js/main.js') }}"></script>
   </body>
 </html>
+
